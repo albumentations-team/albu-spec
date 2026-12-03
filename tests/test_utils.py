@@ -6,6 +6,11 @@ import inspect
 
 from albumentations.core.type_definitions import Targets
 
+# Dense field targets of newer AlbumentationsX releases; get_expected_targets drops
+# names that the installed Targets enum does not define.
+SPATIAL_FIELD_TARGETS_2D = ("gradient", "displacement", "vectorfield", "normal")
+SPATIAL_FIELD_TARGETS_3D = ("gradient3d", "displacement3d", "vectorfield3d", "normal3d")
+
 
 def get_expected_targets(*single_targets: str) -> list[str]:
     """Include batch targets exposed by the installed AlbumentationsX version."""
