@@ -4,15 +4,15 @@ import albumentations as A
 import pytest
 
 from albu_spec import get_all_transforms_metadata, get_transform_metadata
-from tests.test_utils import get_expected_targets
+from tests.test_utils import SPATIAL_FIELD_TARGETS_2D, SPATIAL_FIELD_TARGETS_3D, get_expected_targets
 
 
 @pytest.mark.parametrize(
     ("transform_class", "expected_group", "expected_targets"),
     [
         (A.Anisotropy3D, "transforms_3d", {"volume"}),
-        (A.ToTensor3D, "transforms_3d", {"volume", "mask3d"}),
-        (A.ToTensorV2, "dual", {"image", "mask"}),
+        (A.ToTensor3D, "transforms_3d", {"volume", "mask3d", *SPATIAL_FIELD_TARGETS_3D}),
+        (A.ToTensorV2, "dual", {"image", "mask", *SPATIAL_FIELD_TARGETS_2D}),
     ],
 )
 def test_concrete_transform_classification(transform_class, expected_group, expected_targets):

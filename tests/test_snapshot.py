@@ -17,7 +17,7 @@ import albumentations as A
 import pytest
 
 from albu_spec import get_transform_metadata
-from tests.test_utils import get_expected_targets
+from tests.test_utils import SPATIAL_FIELD_TARGETS_2D, SPATIAL_FIELD_TARGETS_3D, get_expected_targets
 
 
 @pytest.fixture
@@ -27,7 +27,16 @@ def expected_horizontalflip_metadata() -> dict:
         "name": "HorizontalFlip",
         "module": "albumentations.augmentations.geometric.flip",
         "transform_type": "dual",
-        "targets": get_expected_targets("image", "mask", "bboxes", "keypoints", "volume", "mask3d"),
+        "targets": get_expected_targets(
+            "image",
+            "mask",
+            "bboxes",
+            "keypoints",
+            "volume",
+            "mask3d",
+            *SPATIAL_FIELD_TARGETS_2D,
+            *SPATIAL_FIELD_TARGETS_3D,
+        ),
         "parameters": {
             "p": {
                 "name": "p",
@@ -190,7 +199,16 @@ def expected_affine_metadata() -> dict:
         "name": "Affine",
         "module": "albumentations.augmentations.geometric.transforms",
         "transform_type": "dual",
-        "targets": get_expected_targets("image", "mask", "bboxes", "keypoints", "volume", "mask3d"),
+        "targets": get_expected_targets(
+            "image",
+            "mask",
+            "bboxes",
+            "keypoints",
+            "volume",
+            "mask3d",
+            *SPATIAL_FIELD_TARGETS_2D,
+            *SPATIAL_FIELD_TARGETS_3D,
+        ),
         "parameters": {
             "scale": {
                 "name": "scale",
