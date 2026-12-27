@@ -343,11 +343,11 @@ class TransformMetadataExtractor:
 
         """
         collection = TransformCollection()
+        seen_classes: set[type] = set()
 
         # Find all transform classes
         for name, obj in inspect.getmembers(A, predicate=inspect.isclass):
-            # Skip ignored classes
-            if name in IGNORED_CLASSES:
+            if name in IGNORED_CLASSES or obj in seen_classes:
                 continue
 
             # Check if it's a transform
@@ -358,6 +358,8 @@ class TransformMetadataExtractor:
                     continue
             except TypeError:
                 continue
+
+            seen_classes.add(obj)
 
             # Extract metadata
             try:
