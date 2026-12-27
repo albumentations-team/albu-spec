@@ -32,3 +32,12 @@ def test_collection_excludes_volume_base_class():
     """The public collection contains concrete transforms, not the volume base."""
     names = {item.name for item in get_all_transforms_metadata().get_all()}
     assert "VolumeOnlyTransform" not in names, "VolumeOnlyTransform is an abstract base, not an augmentation"
+
+
+def test_collection_reports_an_exported_alias_once(monkeypatch):
+    """An alias does not add a second entry for the canonical class."""
+    monkeypatch.setattr(A, "HorizontalFlipAlias", A.HorizontalFlip, raising=False)
+
+    names = [item.name for item in get_all_transforms_metadata().get_all()]
+
+    assert names.count("HorizontalFlip") == 1
